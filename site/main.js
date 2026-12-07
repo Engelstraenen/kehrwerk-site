@@ -41,7 +41,7 @@ const secs = $$('.sc').map(el => {
   if ((img && has('img', img)) || (vid && has('vid', vid))) {
     const ly = document.createElement('div'); ly.className = 'ly' + (s.panel && s.panel.classList.contains('right') ? ' r' : '');
     if (img && has('img', img)) { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.sizes = SIZES; im.srcset = srcset(img); im.src = `assets/img/${img}.webp`; im.style.objectPosition = POS[img] || '50% 50%'; ly.append(im); s.pos = POS[img] || '50% 50%'; }
-    else { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; v.src = `assets/vid/${vid}.mp4`; ly.append(v); s.vid = v; }
+    else { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; const hoch = matchMedia('(max-width: 767px) and (min-height: 501px)').matches; /* Handy hochkant: eigene 9:16-Datei; Codec: AV1 → HEVC → H.264 */ const cod = v.canPlayType(`video/mp4; codecs="av01.0.${hoch ? '08' : '12'}M.08"`) ? '.av1' : v.canPlayType('video/mp4; codecs="hvc1"') ? '.hevc' : ''; v.src = `assets/vid/${vid}${hoch ? '-m' : '-d'}${cod}.mp4?v=20261207`; ly.append(v); s.vid = v; }
     if (RING[img]) { const r = document.createElement('i'); r.className = 'ring'; ly.append(r); s.ring = r; s.ringCfg = RING[img]; }
     $('#layers').append(ly); s.ly = ly;
   }

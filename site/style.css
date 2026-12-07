@@ -235,3 +235,9 @@ body.flash .stage::after{content:"";position:absolute;inset:0;background:rgba(va
   .callout{display:none}
 }
 @media (prefers-reduced-motion:reduce){#trPing,.rec,.ring{animation:none}}
+/* Handy-Nachbesserung 07.12.2026 (Masterfile V2.96): Schrift >= 14 px auf Handy hochkant und quer */
+@media (max-width:820px),(max-height:520px) and (orientation:landscape){
+  .demo,.bl,.m-h,.m-h span,.meter em,.btn-sm,.where,.zoomcap{font-size:14px}
+  .tagline{font-size:14px;letter-spacing:.02em}
+  .kick,.f span,.s-h,.tx-h,.tx-h em,.fine,.m-ok,.tagc figcaption,.callout span,.ticks li,.meter dt,.contact a span,.contact>span{font-size:14px!important}
+}
